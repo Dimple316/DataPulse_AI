@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Insights | DataPulse AI{% endblock %}
+{% block page_heading %}AI Insights{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <span class="section-kicker">INTELLIGENT ANALYSIS</span>
+    <h1>Dataset Insights</h1>
+    <p>Automatically generated findings based on your uploaded data.</p>
+    <div class="current-file">▤ {{ filename }}</div>
+</div>
+
+<div class="stats-grid">
+    <article class="stat-card">
+        <span class="stat-label">TOTAL INSIGHTS</span>
+        <h3>{{ insights|length }}</h3>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">ANALYSIS ENGINE</span>
+        <h3>DataPulse</h3>
+    </article>
+</div>
+
+<div class="insights-grid">
+    {% for insight in insights %}
+    <article class="data-card page-card insight-card">
+        <div class="insight-category">
+            {{ insight.category }}
+        </div>
+
+        <h3>{{ insight.title }}</h3>
+
+        <p>{{ insight.description }}</p>
+
+        <span class="insight-type {{ insight.type }}">
+            {{ insight.type|capitalize }}
+        </span>
+    </article>
+    {% endfor %}
+</div>
+
+{% endblock %}

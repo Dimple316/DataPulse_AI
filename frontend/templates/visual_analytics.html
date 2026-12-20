@@ -1,0 +1,75 @@
+
+{% extends "base.html" %}
+
+{% block title %}Visual Analytics | DataPulse AI{% endblock %}
+{% block page_heading %}Visual Analytics{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <span class="section-kicker">DATA EXPLORATION</span>
+    <h1>Visual Analytics</h1>
+    <p>Explore patterns, distributions and relationships in your dataset.</p>
+    <div class="current-file">▤ {{ filename }}</div>
+</div>
+
+<div class="stats-grid">
+    <article class="stat-card">
+        <span class="stat-label">GENERATED CHARTS</span>
+        <h3>{{ charts|length }}</h3>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">VISUALIZATION ENGINE</span>
+        <h3>Plotly</h3>
+    </article>
+</div>
+
+{% if charts %}
+<div class="visualization-grid">
+    {% for chart in charts %}
+    <article class="data-card page-card chart-card">
+        <div class="card-heading">
+            <div>
+                <h3>{{ chart.title }}</h3>
+                <p>{{ chart.description }}</p>
+            </div>
+        </div>
+        <div class="chart-container"
+             id="chart-{{ loop.index }}"
+             data-figure='{{ chart.figure|safe }}'>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<article class="data-card page-card">
+    <h3>No visualizations available</h3>
+    <p>This dataset does not currently contain enough supported data to generate charts.</p>
+</article>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll(".chart-container").forEach(container => {
+    try {
+        const figure = JSON.parse(container.dataset.figure);
+
+        Plotly.newPlot(
+            container,
+            figure.data,
+            figure.layout,
+            { responsive: true, displaylogo: false }
+        );
+    } catch (error) {
+        container.innerHTML = "Unable to render this chart.";
+        console.error(error);
+    }
+});
+</script>
+{% endblock %}

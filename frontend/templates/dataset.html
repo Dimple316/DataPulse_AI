@@ -1,0 +1,102 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dataset Explorer | DataPulse AI{% endblock %}
+{% block page_heading %}Dataset Explorer{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <span class="section-kicker">DATASET WORKSPACE</span>
+    <h1>Dataset Explorer</h1>
+    <p>Explore the structure and contents of your uploaded dataset.</p>
+    <div class="current-file">▤ {{ filename }}</div>
+</div>
+
+<div class="stats-grid">
+    <article class="stat-card">
+        <span class="stat-label">TOTAL ROWS</span>
+        <h3>{{ "{:,}".format(profile.total_rows) }}</h3>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-label">TOTAL COLUMNS</span>
+        <h3>{{ profile.total_columns }}</h3>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-label">UNIQUE ROWS</span>
+        <h3>{{ "{:,}".format(profile.total_rows - profile.duplicate_rows) }}</h3>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-label">MEMORY USAGE</span>
+        <h3>{{ profile.memory_usage_mb }} MB</h3>
+    </article>
+</div>
+
+<article class="data-card page-card">
+    <div class="card-heading">
+        <div>
+            <h3>Dataset preview</h3>
+            <p>First 10 records of your uploaded dataset.</p>
+        </div>
+        <span class="table-tag">DATA PREVIEW</span>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    {% for column in profile.column_names %}
+                    <th>{{ column }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in preview %}
+                <tr>
+                    {% for column in profile.column_names %}
+                    <td>{{ record.get(column) if record.get(column) is not none else "—" }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</article>
+
+<article class="data-card page-card">
+    <div class="card-heading">
+        <div>
+            <h3>Column information</h3>
+            <p>Data types and unique values in each column.</p>
+        </div>
+        <span class="table-tag">SCHEMA</span>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Column name</th>
+                    <th>Original data type</th>
+                    <th>Detected type</th>
+                    <th>Unique values</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for column in profile.column_details %}
+                <tr>
+                    <td>{{ column.column_name }}</td>
+                    <td>{{ column.data_type }}</td>
+                    <td>{{ column.detected_type }}</td>
+                    <td>{{ "{:,}".format(column.unique_values) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</article>
+
+{% endblock %}

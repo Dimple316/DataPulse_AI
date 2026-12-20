@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f9fc">
+
+    <title>{% block title %}DataPulse AI{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="app-body">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">▥</span>
+            <span>DataPulse<span class="brand-accent"> AI</span></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/"
+               class="sidebar-link {% if active_page == 'overview' %}active{% endif %}">
+                <span class="sidebar-icon">▦</span>
+                Overview
+            </a>
+
+            {% if dataset_id %}
+            <a href="{{ url_for('dataset_page', dataset_id=dataset_id) }}"
+               class="sidebar-link {% if active_page == 'dataset' %}active{% endif %}">
+                <span class="sidebar-icon">▤</span>
+                Dataset Explorer
+            </a>
+
+            <a href="{{ url_for('quality_page', dataset_id=dataset_id) }}"
+               class="sidebar-link {% if active_page == 'quality' %}active{% endif %}">
+                <span class="sidebar-icon">◈</span>
+                Data Quality
+            </a>
+
+            <a href="{{ url_for('visual_analytics_page', dataset_id=dataset_id) }}"
+               class="sidebar-link {% if active_page == 'analytics' %}active{% endif %}">
+                <span class="sidebar-icon">▥</span>
+                Visual Analytics
+            </a>
+
+            <a href="{{ url_for('ai_insights_page', dataset_id=dataset_id) }}"
+               class="sidebar-link {% if active_page == 'insights' %}active{% endif %}">
+                <span class="sidebar-icon">✦</span>
+                AI Insights
+            </a>
+
+            <a href="{{ url_for('machine_learning_page', dataset_id=dataset_id) }}"
+               class="sidebar-link {% if active_page == 'ml' %}active{% endif %}">
+                <span class="sidebar-icon">⌘</span>
+                Machine Learning
+            </a>
+
+            <a href="{{ url_for('reports_page', dataset_id=dataset_id) }}"
+               class="sidebar-link {% if active_page == 'reports' %}active{% endif %}">
+                <span class="sidebar-icon">▧</span>
+                Reports
+            </a>
+
+            {% else %}
+
+            <div class="sidebar-link disabled-link">
+                <span class="sidebar-icon">▤</span>
+                Dataset Explorer
+            </div>
+
+            <div class="sidebar-link disabled-link">
+                <span class="sidebar-icon">◈</span>
+                Data Quality
+            </div>
+
+            <div class="sidebar-link disabled-link">
+                <span class="sidebar-icon">▥</span>
+                Visual Analytics
+            </div>
+
+            <div class="sidebar-link disabled-link">
+                <span class="sidebar-icon">✦</span>
+                AI Insights
+            </div>
+
+            <div class="sidebar-link disabled-link">
+                <span class="sidebar-icon">⌘</span>
+                Machine Learning
+            </div>
+
+            <div class="sidebar-link disabled-link">
+                <span class="sidebar-icon">▧</span>
+                Reports
+            </div>
+
+            {% endif %}
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-label">GENERAL</div>
+
+            <a href="/history"
+               class="sidebar-link {% if active_page == 'history' %}active{% endif %}">
+                <span class="sidebar-icon">◷</span>
+                Analysis History
+            </a>
+
+            <!-- LOGOUT BUTTON -->
+            <form action="{{ url_for('logout') }}"
+                  method="POST"
+                  class="logout-form">
+
+                <button type="submit" class="logout-button">
+                    <span class="sidebar-icon">↪</span>
+                    Logout
+                </button>
+
+            </form>
+
+            <div class="sidebar-footer">
+                <span class="footer-status-dot"></span>
+                <span>Analytics workspace</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <div class="main-area">
+
+        <header class="topbar">
+
+            <div>
+                <div class="topbar-title">
+                    {% block page_heading %}Overview{% endblock %}
+                </div>
+
+                <div class="topbar-subtitle">
+                    Intelligent data analytics workspace
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="online-label">
+                    <span class="footer-status-dot"></span>
+                    System ready
+                </span>
+
+                <div class="profile-avatar">
+                    {{ session.get('user_name', 'DP')[:2].upper() }}
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="app-footer">
+            <span>DataPulse AI</span>
+            <span>Turning data into meaningful decisions.</span>
+            <span>© 2026</span>
+        </footer>
+
+    </div>
+
+</div>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

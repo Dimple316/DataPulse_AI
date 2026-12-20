@@ -1,0 +1,121 @@
+
+{% extends "base.html" %}
+
+{% block title %}Overview | DataPulse AI{% endblock %}
+{% block page_heading %}Overview{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <div>
+        <span class="section-kicker">WELCOME TO DATAPULSE AI</span>
+        <h1>Turn your data into <span>real insights.</span></h1>
+        <p>Upload a dataset to begin your intelligent analytics journey.</p>
+    </div>
+    <div class="welcome-illustration">✦</div>
+</section>
+
+<section class="upload-card dashboard-upload">
+
+    <div class="upload-heading">
+        <div>
+            <span class="section-kicker">GET STARTED</span>
+            <h2>Upload your dataset</h2>
+            <p>Start exploring your data with automated analysis.</p>
+        </div>
+        <div class="upload-heading-icon">↥</div>
+    </div>
+
+    <form id="uploadForm">
+
+        <label for="dataset" class="drop-zone" id="dropZone">
+            <div class="upload-symbol">↑</div>
+            <h3>Choose a file or drag it here</h3>
+            <p>Upload a CSV or Excel dataset.</p>
+            <span class="browse-label">Browse files</span>
+            <span class="file-support">CSV · XLSX · XLS | Maximum 50 MB</span>
+        </label>
+
+        <input type="file" id="dataset" name="dataset"
+               accept=".csv,.xlsx,.xls" hidden>
+
+        <div class="selected-file" id="selectedFile" hidden>
+            <div class="file-icon">▤</div>
+            <div class="file-details">
+                <strong id="fileName"></strong>
+                <span id="fileSize"></span>
+            </div>
+            <button type="button" id="removeFile"
+                    class="remove-file">×</button>
+        </div>
+
+        <button type="submit" id="uploadButton" class="primary-button">
+            <span id="buttonText">Upload & Analyze</span>
+            <span>→</span>
+        </button>
+
+    </form>
+
+    <p class="upload-status" id="statusMessage" role="status"></p>
+
+    <div class="progress-track" id="progressTrack" hidden>
+        <div class="progress-bar"></div>
+    </div>
+
+</section>
+
+<section class="feature-section">
+    <div class="section-heading">
+        <div>
+            <span class="section-kicker">YOUR ANALYTICS TOOLKIT</span>
+            <h2>Everything in one workspace</h2>
+            <p>Explore the capabilities of DataPulse AI.</p>
+        </div>
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+            <div class="feature-icon">▤</div>
+            <h3>Dataset Explorer</h3>
+            <p>Understand your dataset structure and columns.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">◈</div>
+            <h3>Data Quality</h3>
+            <p>Identify missing values, duplicates and outliers.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">▥</div>
+            <h3>Visual Analytics</h3>
+            <p>Explore your data through interactive charts.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>AI Insights</h3>
+            <p>Discover meaningful patterns and explanations.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">⌘</div>
+            <h3>Machine Learning</h3>
+            <p>Train models and generate predictions.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">▧</div>
+            <h3>Reports</h3>
+            <p>Generate downloadable analysis reports.</p>
+        </article>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

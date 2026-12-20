@@ -1,0 +1,300 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reports | DataPulse AI{% endblock %}
+{% block page_heading %}Analysis Reports{% endblock %}
+
+{% block content %}
+
+<style>
+.report-page {
+    max-width: 1150px;
+    margin: auto;
+    color: #20334b;
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.report-header h1 {
+    margin: 8px 0;
+    font-size: 28px;
+}
+
+.report-header p {
+    color: #8794a5;
+    font-size: 13px;
+}
+
+.report-kicker {
+    color: #0caaa4;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.report-button {
+    background: #0caaa4;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.report-button:hover {
+    background: #078d88;
+}
+
+.report-section {
+    background: white;
+    border: 1px solid #e8edf3;
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 20px;
+}
+
+.report-section h3 {
+    margin: 0 0 17px;
+    font-size: 17px;
+}
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.report-stat {
+    background: #f7fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+    padding: 17px;
+}
+
+.report-stat span {
+    color: #8794a5;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.report-stat strong {
+    display: block;
+    font-size: 24px;
+    margin-top: 9px;
+}
+
+.report-table-wrap {
+    overflow-x: auto;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.report-table th,
+.report-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.report-table th {
+    color: #8290a1;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.report-insight {
+    padding: 14px;
+    background: #f7fafc;
+    border-radius: 9px;
+    margin-bottom: 11px;
+}
+
+.report-insight strong {
+    font-size: 13px;
+}
+
+.report-insight p {
+    color: #718196;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 6px 0 0;
+}
+
+.report-muted {
+    color: #8794a5;
+    font-size: 12px;
+}
+
+@media(max-width: 800px) {
+    .report-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 480px) {
+    .report-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .report-button,
+    .sidebar,
+    .topbar,
+    .report-kicker {
+        display: none !important;
+    }
+
+    .report-section {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    body {
+        background: white !important;
+    }
+}
+</style>
+
+<div class="report-page" id="reportContent">
+
+    <div class="report-header">
+        <div>
+            <div class="report-kicker">DATA ANALYSIS SUMMARY</div>
+            <h1>Analysis Report</h1>
+            <p>Dataset: {{ report.filename }}</p>
+        </div>
+
+        <button class="report-button" onclick="window.print()">
+            ↓ Download / Save Report
+        </button>
+    </div>
+
+    <section class="report-section">
+        <h3>Dataset Overview</h3>
+
+        <div class="report-stats">
+            <div class="report-stat">
+                <span>TOTAL RECORDS</span>
+                <strong>{{ "{:,}".format(report.total_rows) }}</strong>
+            </div>
+
+            <div class="report-stat">
+                <span>COLUMNS</span>
+                <strong>{{ report.total_columns }}</strong>
+            </div>
+
+            <div class="report-stat">
+                <span>MISSING CELLS</span>
+                <strong>{{ "{:,}".format(report.total_missing) }}</strong>
+            </div>
+
+            <div class="report-stat">
+                <span>DUPLICATE ROWS</span>
+                <strong>{{ "{:,}".format(report.duplicate_rows) }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="report-section">
+        <h3>Column Information</h3>
+
+        <div class="report-table-wrap">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Data Type</th>
+                        <th>Detected Type</th>
+                        <th>Missing</th>
+                        <th>Unique Values</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for column in report.column_details %}
+                    <tr>
+                        <td>{{ column.column_name }}</td>
+                        <td>{{ column.data_type }}</td>
+                        <td>{{ column.detected_type }}</td>
+                        <td>{{ column.missing_values }}</td>
+                        <td>{{ column.unique_values }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="report-section">
+        <h3>Numerical Summary</h3>
+
+        {% if report.numeric_summary %}
+        <div class="report-table-wrap">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Mean</th>
+                        <th>Median</th>
+                        <th>Minimum</th>
+                        <th>Maximum</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in report.numeric_summary %}
+                    <tr>
+                        <td>{{ item.column }}</td>
+                        <td>{{ item.mean }}</td>
+                        <td>{{ item.median }}</td>
+                        <td>{{ item.minimum }}</td>
+                        <td>{{ item.maximum }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="report-muted">No numerical columns found.</p>
+        {% endif %}
+    </section>
+
+    <section class="report-section">
+        <h3>Automated Insights</h3>
+
+        {% for insight in report.insights %}
+        <div class="report-insight">
+            <strong>{{ insight.title }}</strong>
+            <p>{{ insight.description }}</p>
+        </div>
+        {% else %}
+        <p class="report-muted">No insights available.</p>
+        {% endfor %}
+    </section>
+
+    <section class="report-section">
+        <h3>Technical Information</h3>
+        <p class="report-muted">
+            Dataset memory usage: {{ report.memory_usage }} MB
+        </p>
+        <p class="report-muted">
+            Report generated by DataPulse AI.
+        </p>
+    </section>
+
+</div>
+
+{% endblock %}

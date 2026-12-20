@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analysis History | DataPulse AI{% endblock %}
+
+{% block page_heading %}Analysis History{% endblock %}
+
+{% block content %}
+
+<section class="history-page">
+
+    <div class="page-intro">
+        <div>
+            <h1>Your Analysis History</h1>
+            <p>Access and continue working with your previously uploaded datasets.</p>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="history-upload-btn">
+            + Upload New Dataset
+        </a>
+    </div>
+
+    <div class="history-summary">
+        <div class="history-stat-card">
+            <span class="history-stat-label">Total Analyses</span>
+            <strong>{{ datasets|length }}</strong>
+            <span class="history-stat-note">Saved datasets</span>
+        </div>
+    </div>
+
+    <div class="history-table-card">
+
+        <div class="history-table-heading">
+            <div>
+                <h2>Recent Analyses</h2>
+                <p>Your previously uploaded datasets</p>
+            </div>
+        </div>
+
+        {% if datasets %}
+
+        <div class="history-table-wrapper">
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Dataset Name</th>
+                        <th>Rows</th>
+                        <th>Columns</th>
+                        <th>Uploaded On</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in datasets %}
+                    <tr>
+                        <td>
+                            <div class="history-file">
+                                <span class="history-file-icon">▤</span>
+                                <span>{{ item.original_filename }}</span>
+                            </div>
+                        </td>
+
+                        <td>{{ "{:,}".format(item.total_rows) }}</td>
+
+                        <td>{{ item.total_columns }}</td>
+
+                        <td>{{ item.created_at }}</td>
+
+                        <td>
+                            <a
+                                href="{{ url_for('dataset_page', dataset_id=item.dataset_id) }}"
+                                class="history-open-btn">
+                                Open Analysis →
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="history-empty">
+            <div class="history-empty-icon">◷</div>
+            <h3>No analysis history yet</h3>
+            <p>Upload your first dataset to start building your analysis history.</p>
+
+            <a href="{{ url_for('home') }}" class="history-upload-btn">
+                Upload Your First Dataset
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

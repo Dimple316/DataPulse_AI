@@ -1,0 +1,102 @@
+
+{% extends "base.html" %}
+
+{% block title %}Data Quality | DataPulse AI{% endblock %}
+{% block page_heading %}Data Quality{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <span class="section-kicker">DATA HEALTH CHECK</span>
+    <h1>Data Quality</h1>
+    <p>Understand missing values, duplicate records and data completeness.</p>
+    <div class="current-file">▤ {{ filename }}</div>
+</div>
+
+<div class="stats-grid">
+    <article class="stat-card">
+        <span class="stat-label">MISSING CELLS</span>
+        <h3>{{ "{:,}".format(profile.total_missing_values) }}</h3>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-label">DUPLICATE ROWS</span>
+        <h3>{{ "{:,}".format(profile.duplicate_rows) }}</h3>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-label">COMPLETE CELLS</span>
+        <h3>{{ "{:,}".format(profile.total_rows * profile.total_columns - profile.total_missing_values) }}</h3>
+    </article>
+
+    <article class="stat-card">
+        <span class="stat-label">MISSING DATA RATE</span>
+        <h3>
+            {% if profile.total_rows * profile.total_columns > 0 %}
+            {{ "%.2f"|format(profile.total_missing_values / (profile.total_rows * profile.total_columns) * 100) }}%
+            {% else %}
+            0%
+            {% endif %}
+        </h3>
+    </article>
+</div>
+
+<article class="data-card page-card">
+    <div class="card-heading">
+        <div>
+            <h3>Missing-value analysis</h3>
+            <p>Missing cells and their percentage in each column.</p>
+        </div>
+        <span class="table-tag">QUALITY CHECK</span>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Column</th>
+                    <th>Missing values</th>
+                    <th>Missing percentage</th>
+                    <th>Quality indicator</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for column in profile.column_details %}
+                <tr>
+                    <td>{{ column.column_name }}</td>
+                    <td>{{ "{:,}".format(column.missing_values) }}</td>
+                    <td>{{ column.missing_percentage }}%</td>
+                    <td>
+                        {% if column.missing_values == 0 %}
+                        <span class="quality-good">Complete</span>
+                        {% else %}
+                        <span class="quality-warning">Needs review</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</article>
+
+<article class="data-card page-card">
+    <div class="card-heading">
+        <div>
+            <h3>Duplicate record analysis</h3>
+            <p>Summary of repeated rows in the uploaded dataset.</p>
+        </div>
+        <span class="table-tag">DUPLICATE CHECK</span>
+    </div>
+
+    <div class="quality-summary">
+        <div class="quality-summary-icon">◈</div>
+        <div>
+            <h3>{{ "{:,}".format(profile.duplicate_rows) }} duplicate rows found</h3>
+            <p>No records have been deleted. Review the duplicates before cleaning.</p>
+        </div>
+    </div>
+</article>
+
+{% endblock %}
